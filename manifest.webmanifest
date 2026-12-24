@@ -1,0 +1,17 @@
+{
+  "name": "WebGym",
+  "short_name": "WebGym",
+  "description": "Одна карточка, одна тренировка",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {"src": "icons/192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
