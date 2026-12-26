@@ -62,8 +62,7 @@ main .card h3{font-size:17px}main .card h3 small{font-size:12px}main .card .meta
 .card h3 small{display:block;font-size:11px;color:var(--blue);font-weight:800}
 .card .x{font-size:12px;font-weight:800;color:var(--blue);flex:none}
 .num{position:absolute;top:10px;left:10px;font:700 12px/1 Manrope,sans-serif;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--deep);padding:6px 8px;border-radius:20px;backdrop-filter:blur(6px)}
-.fv{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--bg) 85%,transparent);display:grid;place-items:center;color:var(--heart)}
-.fv svg{width:15px;height:15px;fill:currentColor}
+.fv{position:absolute;top:0;right:0;width:clamp(30px,20%,56px);aspect-ratio:1;background:#22b455;clip-path:polygon(0 0,100% 0,100% 100%);pointer-events:none}
 .tick{width:44px;height:44px;margin:-8px -6px -8px 0;border-radius:50%;display:grid;place-items:center;flex:none}
 .tick span{width:28px;height:28px;border-radius:50%;border:2px solid var(--sky);display:grid;place-items:center;transition:.2s}
 .tick svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
@@ -227,7 +226,7 @@ html,body{background:#000}
 <div class="about" id="about" hidden><div class="abox"><p class="brand"><i>Web</i><b>Gym</b></p><p>Тысяча тренировок. Одна карточка — одна тренировка. Пришёл, потренировался, поставил галочку. Поставил галочку без тренировки — приложение промолчит, а совесть нет.</p>
 <p>Побочные эффекты: бодрость, хорошее настроение и внезапное желание подниматься по лестнице пешком. Диван может обидеться, это нормально.</p>
 <p>Совет дня: <span id="joke"></span></p>
-<p class="m">Создано 17 декабря 2026 года<br>Версия от 24 декабря 2026 года<br>Плакаты: © <a href="https://darebee.com" target="_blank" rel="noopener">darebee.com</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a><br>Ни один диван не пострадал. Почти.</p><button id="aboutok">Понял, иду тренироваться</button></div></div>
+<p class="m">Создано 17 декабря 2026 года<br>Версия от 26 декабря 2026 года<br>Плакаты: © <a href="https://darebee.com" target="_blank" rel="noopener">darebee.com</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a><br>Ни один диван не пострадал. Почти.</p><button id="aboutok">Понял, иду тренироваться</button></div></div>
 <div id="sbox"><input id="q" type="search" placeholder="Поиск: название или номер" autocomplete="off" enterkeyhint="search"><button class="ib" id="sclose" aria-label="Закрыть поиск"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <main id="grid"></main>
 <div class="dial" id="dial">
@@ -576,12 +575,11 @@ function unmarkToday(id) {
 
 // ---- сетка ----
 const grid = $('grid');
-const heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>';
 function cardHTML(w) {
   const n = logOf(w.id).length, t = doneToday(w.id);
   return `<article class="card${t ? ' today' : ''}${n ? ' ever' : ''}" data-id="${esc(w.id)}" tabindex="0" aria-label="${esc(w.title)}">
     <img class="pic" alt="" loading="lazy" draggable="false" ${imgAttr(w)}>
-    ${S.fav[w.id] ? `<span class="fv" aria-label="В избранном">${heart}</span>` : ''}
+    ${S.fav[w.id] ? `<span class="fv" role="img" aria-label="В избранном"></span>` : ''}
     <div class="meta"><h3><small>#${esc(w.id)}</small>${esc(w.title)}</h3>${n ? `<span class="x" title="${times(n)}">×${n}</span>` : ''}
      <button class="tick" aria-label="${t ? 'Снять сегодняшнюю отметку' : 'Отметить выполнение'}" aria-pressed="${t}"><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>
     </div></article>`;
