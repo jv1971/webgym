@@ -159,21 +159,21 @@ html,body{background:#000}
 .top .brand i{font-style:normal;color:#e8202a}
 .top .brand b{font-weight:800;color:#fff}
 .top .dots{margin-left:auto;width:44px;height:32px;display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:0}
-.menu{position:fixed;top:52px;right:10px;z-index:30;min-width:250px;background:#111;border:1px solid #2a2a2a;border-radius:14px;padding:6px;box-shadow:0 20px 40px -10px rgba(0,0,0,.8)}
-.menu button{display:block;width:100%;text-align:left;color:#fff;font-size:15px;font-weight:400;padding:12px 14px;border-radius:10px;min-height:44px}
+.menu{position:fixed;top:52px;right:10px;z-index:30;min-width:250px;max-width:calc(100vw - 20px);max-height:calc(100dvh - 62px);overflow:auto;background:#111;border:1px solid #2a2a2a;border-radius:14px;padding:6px;box-shadow:0 20px 40px -10px rgba(0,0,0,.8)}
+.menu button{display:block;width:100%;text-align:left;color:#fff;font-size:20px;line-height:1.3;font-weight:400;padding:13px 14px;border-radius:10px;min-height:44px}
 .menu button:hover{background:#222}
 .menu button{display:flex;align-items:center;gap:12px}
 .menu .mi{width:20px;height:20px;flex:none;fill:none;stroke:#ccc;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .menu button.sure{color:#ff6b6b}
 .menu hr{border:0;border-top:1px solid #2a2a2a;margin:4px 8px}
-.about{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:20px}
+.about{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:10px}
 .about[hidden]{display:none}
-.abox{background:#111;color:#ddd;border:1px solid #2a2a2a;border-radius:18px;padding:24px;max-width:360px;text-align:center}
+.abox{max-height:100%;overflow:auto;background:#111;color:#ddd;border:1px solid #2a2a2a;border-radius:18px;padding:18px 16px;max-width:420px;text-align:center}
 .abox .brand{font:800 28px/1 Manrope,sans-serif;margin:0 0 14px}.abox .brand i{font-style:normal;color:#e8202a}.abox .brand b{color:#fff}
-.abox .m{color:#888;font-size:13px}
-.abox p{line-height:1.5;font-size:15px}
+.abox .m{color:#999;font-size:16px}
+.abox p{line-height:1.4;font-size:19px;margin:0 0 14px}
 #joke{color:#8cc3ff}
-.abox button{margin-top:8px;height:44px;padding:0 22px;border-radius:22px;background:#222;color:#fff}
+.abox button{margin-top:8px;min-height:48px;font-size:18px;padding:0 22px;border-radius:22px;background:#222;color:#fff}
 .top .dots span{width:7px;height:7px;border-radius:50%;background:#e8202a}
 .dial{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column-reverse;align-items:center;gap:12px}
 .dial button{width:50px;height:50px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 8px 22px -10px rgba(12,35,64,.45);border:3px solid #ff1a1a;padding:0;font:300 26px/1 Manrope,system-ui,sans-serif}
@@ -226,7 +226,7 @@ html,body{background:#000}
 <div class="about" id="about" hidden><div class="abox"><p class="brand"><i>Web</i><b>Gym</b></p><p>Тысяча тренировок. Одна карточка — одна тренировка. Пришёл, потренировался, поставил галочку. Поставил галочку без тренировки — приложение промолчит, а совесть нет.</p>
 <p>Побочные эффекты: бодрость, хорошее настроение и внезапное желание подниматься по лестнице пешком. Диван может обидеться, это нормально.</p>
 <p>Совет дня: <span id="joke"></span></p>
-<p class="m">Создано 17 декабря 2026 года<br>Версия от 26 декабря 2026 года<br>Плакаты: © <a href="https://darebee.com" target="_blank" rel="noopener">darebee.com</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a><br>Ни один диван не пострадал. Почти.</p><button id="aboutok">Понял, иду тренироваться</button></div></div>
+<p class="m">Создано 17 декабря 2026 года<br>Версия от 29 декабря 2026 года<br>Плакаты: © <a href="https://darebee.com" target="_blank" rel="noopener">darebee.com</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ru" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a><br>Ни один диван не пострадал. Почти.</p><button id="aboutok">Понял, иду тренироваться</button></div></div>
 <div id="sbox"><input id="q" type="search" placeholder="Поиск: название или номер" autocomplete="off" enterkeyhint="search"><button class="ib" id="sclose" aria-label="Закрыть поиск"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <main id="grid"></main>
 <div class="dial" id="dial">
