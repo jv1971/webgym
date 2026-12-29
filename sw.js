@@ -1,6 +1,6 @@
 // Работа без интернета: всё приложение лежит в кэше, обновления подтягиваются в фоне
-const CACHE = 'webgym-6', POSTERS = 'webgym-posters';
-const FILES = ['./', 'manifest.webmanifest', 'lib/Sortable.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/manrope-latin.woff2', 'lib/manrope-cyrillic.woff2', 'icons/180.png', 'icons/192.png', 'icons/512.png'];
+const CACHE = 'webgym-7', POSTERS = 'webgym-posters';
+const FILES = ['./', 'manifest.webmanifest', 'lib/Sortable.min.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/manrope-latin.woff2', 'lib/manrope-cyrillic.woff2', 'icons/w-180.png', 'icons/w-192.png', 'icons/w-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 // на *.github.io кэш общий для всех сайтов аккаунта, поэтому удаляем только свои старые версии
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('webgym-') && k !== CACHE && k !== POSTERS).map(k => caches.delete(k)))).then(() => self.clients.claim())));
