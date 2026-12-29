@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b1626);--soft:light-dark(#eef6ff,#12233a);--line:light-dark(#d9e9fb,#1e3654);
 --ink:light-dark(#0c2340,#e8f2ff);--mute:light-dark(#5f7a99,#8fa9c7);
---blue:light-dark(#2f8cff,#5aa6ff);--sky:light-dark(#bfe0ff,#2a5b91);--deep:light-dark(#0d5fd1,#8cc3ff);--heart:#22b455}
+--blue:light-dark(#2f8cff,#5aa6ff);--sky:light-dark(#bfe0ff,#2a5b91);--deep:light-dark(#0d5fd1,#8cc3ff);--heart:#ff1a1a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -62,7 +62,7 @@ main .card h3{font-size:17px}main .card h3 small{font-size:12px}main .card .meta
 .card h3 small{display:block;font-size:11px;color:var(--blue);font-weight:800}
 .card .x{font-size:12px;font-weight:800;color:var(--blue);flex:none}
 .num{position:absolute;top:10px;left:10px;font:700 12px/1 Manrope,sans-serif;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--deep);padding:6px 8px;border-radius:20px;backdrop-filter:blur(6px)}
-.fv{position:absolute;top:0;right:0;width:clamp(30px,20%,56px);aspect-ratio:1;background:#22b455;clip-path:polygon(0 0,100% 0,100% 100%);pointer-events:none}
+.fv{position:absolute;top:0;right:0;width:clamp(30px,20%,56px);aspect-ratio:1;background:#ff1a1a;clip-path:polygon(0 0,100% 0,100% 100%);pointer-events:none}
 .tick{width:44px;height:44px;margin:-8px -6px -8px 0;border-radius:50%;display:grid;place-items:center;flex:none}
 .tick span{width:28px;height:28px;border-radius:50%;border:2px solid var(--sky);display:grid;place-items:center;transition:.2s}
 .tick svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;opacity:0}
@@ -215,9 +215,9 @@ html,body{background:#000}
 
 <div class="top" id="top"><span class="brand"><i>Web</i><b>Gym</b></span><button class="dots" id="dots" aria-label="Меню" title="Меню"><span></span><span></span><span></span></button></div>
 <div class="menu" id="menu" role="menu" hidden>
- <button role="menuitem" data-a="favAll"><svg class="mi" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="#22b455" stroke="#22b455"/></svg>Отметить все как избранные</button>
- <button role="menuitem" data-a="favNone"><svg class="mi" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/><path d="M4 4l16 16" stroke="#22b455"/></svg>Убрать все из избранного</button>
- <button role="menuitem" data-a="favInv"><svg class="mi" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6V20z" fill="#22b455" stroke="#22b455"/><path d="M12 7.4A4 4 0 0119 10c0 5.6-7 10-7 10"/></svg>Инвертировать избранное</button>
+ <button role="menuitem" data-a="favAll"><svg class="mi" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="#ff1a1a" stroke="#ff1a1a"/></svg>Отметить все как избранные</button>
+ <button role="menuitem" data-a="favNone"><svg class="mi" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/><path d="M4 4l16 16" stroke="#ff1a1a"/></svg>Убрать все из избранного</button>
+ <button role="menuitem" data-a="favInv"><svg class="mi" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6V20z" fill="#ff1a1a" stroke="#ff1a1a"/><path d="M12 7.4A4 4 0 0119 10c0 5.6-7 10-7 10"/></svg>Инвертировать избранное</button>
  <hr>
  <button role="menuitem" data-a="doneNone"><svg class="mi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Отметить все как невыполненные</button>
  <hr>
